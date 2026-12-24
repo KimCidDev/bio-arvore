@@ -1,0 +1,12 @@
+{
+  "fonte": { "familia": "DM Sans", "arquivo": "dm-sans.woff" },
+  "cores": {
+    "fundo": "#fbe6ea",
+    "superficie": "#ffffff",
+    "tinta": "#3d0a1c",
+    "suave": "#7a3f52",
+    "destaque": "#b5123e",
+    "sobre-destaque": "#ffffff"
+  },
+  "moldura": "50% 50% 16% 16% / 44% 44% 10% 10%"
+}

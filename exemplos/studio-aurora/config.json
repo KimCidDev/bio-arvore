@@ -1,0 +1,33 @@
+{
+  "slug": "studio-aurora",
+  "demonstracao": true,
+  "idioma": "pt-BR",
+  "layout": "v1",
+  "tema": "beleza-rosa",
+  "nome": "Studio Aurora",
+  "segmento": "manicure",
+  "descricao": "Unhas em gel e esmaltação, com hora marcada.",
+  "foto": "logo.jpg",
+  "whatsapp": { "numero": "5500900000000", "mensagem": "Oi! Vim pela página." },
+  "telefone": "+5500900000000",
+  "agendamento": { "tipo": "whatsapp", "mensagem": "Oi! Quero agendar um horário." },
+  "endereco": "Rua Exemplo, 100, Cidade Exemplo",
+  "horarios": [
+    { "dias": ["ter", "qua", "qui", "sex"], "abre": "09:00", "fecha": "18:00" },
+    { "dias": ["sab"], "abre": "09:00", "fecha": "13:00" }
+  ],
+  "redes": { "instagram": "studioaurora.exemplo", "facebook": "", "tiktok": "" },
+  "links": [
+    { "id": "precos", "texto": "Tabela de preços", "url": "https://example.com/precos" },
+    { "id": "cuidados", "texto": "Como cuidar das unhas em gel", "url": "https://example.com/cuidados" }
+  ],
+  "fotos": [
+    { "arquivo": "01.webp", "descricao": "Ilustração de unha francesinha" },
+    { "arquivo": "02.webp", "descricao": "Ilustração de unha vermelha em gel" },
+    { "arquivo": "03.webp", "descricao": "Ilustração de unha xadrez rosa" },
+    { "arquivo": "04.webp", "descricao": "Ilustração de unha em degradê" },
+    { "arquivo": "05.webp", "descricao": "Ilustração de unha com bolinhas" },
+    { "arquivo": "06.webp", "descricao": "Ilustração de unha com ondas" }
+  ],
+  "rodape_femik": true
+}
