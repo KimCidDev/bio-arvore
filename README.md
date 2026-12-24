@@ -18,6 +18,10 @@ npm run teste   # testes do gerador
 
 Se algum dado estiver errado, o gerador lista os problemas e não grava nada.
 
+## Publicação
+
+GitHub Pages em Settings → Pages: "Deploy from a branch", branch `main`, pasta `/docs`. Cada envio para o `main` publica de novo.
+
 ## Pastas
 
 | Pasta | O que tem |
