@@ -1,8 +1,6 @@
 // Textos da interface por idioma. EN-CA e ES-ES entram na etapa 2.
-const DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'];
 const hora = (h) => { const [a, b] = h.split(':'); return `${Number(a)}h${b === '00' ? '' : b}`; };
 
-export { DIAS };
 export const TEXTOS = {
   'pt-BR': {
     agendar: 'Agendar horário', whatsapp: 'WhatsApp', ligar: 'Ligar', rota: 'Como chegar',

@@ -3,6 +3,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { esc } from './comum.mjs';
 import { validar } from './validar.mjs';
 import { TEXTOS } from './textos.mjs';
 
@@ -55,5 +56,5 @@ for (const { c, pasta } of clientes) {
 }
 
 // 3. Lista dos exemplos na raiz (só entram páginas marcadas como demonstração).
-const itens = clientes.filter(({ c }) => c.demonstracao).map(({ c }) => `<li><a href="${c.slug}/">${c.nome.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</a></li>`).join('');
+const itens = clientes.filter(({ c }) => c.demonstracao).map(({ c }) => `<li><a href="${c.slug}/">${esc(c.nome)}</a></li>`).join('');
 if (itens) writeFileSync(join(saida, 'index.html'), `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Exemplos Presença | Femik</title><style>body{font:18px/1.6 system-ui;max-width:32rem;margin:3rem auto;padding:0 1.25rem}a{display:inline-block;padding:.5rem 0}</style><h1>Exemplos do Presença</h1><p>Modelos demonstrativos da Femik, com negócios fictícios.</p><ul>${itens}</ul></html>\n`);

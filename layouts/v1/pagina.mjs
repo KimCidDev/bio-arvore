@@ -1,13 +1,7 @@
-import { DIAS } from '../../gerador/textos.mjs';
+import { DIAS, REDES, esc } from '../../gerador/comum.mjs';
 import { ICONES } from './icones.mjs';
 
-const esc = (v) => String(v).replace(/[&<>"']/g, (x) => `&#${x.charCodeAt(0)};`);
 const wa = (numero, msg) => `https://wa.me/${numero}${msg ? `?text=${encodeURIComponent(msg)}` : ''}`;
-const REDE = {
-  instagram: ['Instagram', (u) => `https://www.instagram.com/${u}/`],
-  facebook: ['Facebook', (u) => `https://www.facebook.com/${u}`],
-  tiktok: ['TikTok', (u) => `https://www.tiktok.com/@${u}`],
-};
 
 /** Junta dias seguidos com o mesmo horário: "Terça a sexta". */
 export function linhasDeHorario(horarios, t) {
@@ -75,7 +69,7 @@ ${c.links?.length ? `<ul class="links">${c.links.map((l) => `<li><a data-evento=
 ${c.fotos?.length ? secao('fotos', t.fotos, `<div class="fotos">${c.fotos.map((f) => `<img src="${f.arquivo}" alt="${esc(f.descricao)}" width="360" height="480" loading="lazy">`).join('')}</div>`) : ''}
 ${c.horarios?.length ? secao('horario', t.horario, `<dl>${linhasDeHorario(c.horarios, t).map(([d, h]) => `<div><dt>${d}</dt><dd>${h}</dd></div>`).join('')}</dl>`) : ''}
 ${c.endereco ? secao('endereco', t.endereco, `<p>${esc(c.endereco)}</p>`) : ''}
-${redes.length ? secao('redes', t.redes, `<p class="redes">${redes.map(([r, u]) => `<a data-evento="${r}" href="${REDE[r][1](u)}">${REDE[r][0]}</a>`).join('')}</p>`) : ''}
+${redes.length ? secao('redes', t.redes, `<p class="redes">${redes.map(([r, u]) => `<a data-evento="${r}" href="${REDES[r].url(u)}">${REDES[r].nome}</a>`).join('')}</p>`) : ''}
 </main>
 ${c.rodape_femik ? `<footer><a data-evento="femik" href="https://femik.ca/">${t.feito}</a></footer>` : ''}
 </body>

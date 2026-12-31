@@ -1,10 +1,10 @@
 import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIAS, TEXTOS } from './textos.mjs';
+import { DIAS, REDES } from './comum.mjs';
+import { TEXTOS } from './textos.mjs';
 
-export const RESERVADOS = ['api', 'admin', 'assets', 'fontes', 'ajuda', 'femik'];
-export const LIMITES = { fotos: 6, links: 8, bytesPorFoto: 300 * 1024 };
-export const REDES = ['instagram', 'facebook', 'tiktok'];
+const RESERVADOS = ['api', 'admin', 'assets', 'fontes', 'ajuda', 'femik'];
+const LIMITES = { fotos: 6, links: 8, bytesPorFoto: 300 * 1024 };
 
 const texto = (v) => typeof v === 'string' && v.trim() !== '';
 const https = (v) => { try { return new URL(v).protocol === 'https:'; } catch { return false; } };
@@ -41,12 +41,12 @@ export function validar(c, pasta, { temas, layouts }) {
     if (tipo === 'whatsapp') exige(c.whatsapp, 'agendamento: falta o número de WhatsApp');
   }
 
-  const vistos = new Set();
   for (const h of c.horarios ?? []) {
     exige(HORA.test(h.abre) && HORA.test(h.fecha), 'horarios: use o formato 09:00');
     for (const d of h.dias ?? []) exige(DIAS.includes(d), `horarios: dia "${d}" inválido`);
   }
   const links = c.links ?? [];
+  const vistos = new Set();
   exige(links.length <= LIMITES.links, `links: máximo de ${LIMITES.links}`);
   for (const l of links) {
     exige(/^[a-z0-9-]+$/.test(l.id ?? '') && !vistos.has(l.id), `links: id "${l.id}" inválido ou repetido`);
@@ -55,7 +55,7 @@ export function validar(c, pasta, { temas, layouts }) {
     exige(https(l.url), `links: "${l.id}" precisa começar com https://`);
   }
   for (const [rede, usuario] of Object.entries(c.redes ?? {})) {
-    exige(REDES.includes(rede), `redes: "${rede}" não é suportada`);
+    exige(Object.hasOwn(REDES, rede), `redes: "${rede}" não é suportada`);
     if (usuario) exige(/^[\w.-]+$/.test(usuario), `redes.${rede}: só o nome de usuário, sem @ nem link`);
   }
   const fotos = c.fotos ?? [];
